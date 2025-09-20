@@ -1,0 +1,86 @@
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+
+const int n = 20;
+
+int processArray(int inputArray[], int outputArray[]) {
+    // Заполняем массив случайными числами от 1 до 5
+    for (int i = 0; i < n; i++) {
+        inputArray[i] = rand() % 5 + 1;
+    }
+
+    // Подсчитываем частоту каждого элемента
+    int frequency[6] = { 0 }; // индексы 1-5
+    for (int i = 0; i < n; i++) {
+        frequency[inputArray[i]]++;
+    }
+
+    // Находим наименее часто встречающееся значение
+    int minFrequency = n + 1;
+    int leastFrequent = 6;
+
+    for (int i = 1; i <= 5; i++) {
+        if (frequency[i] > 0) {
+            if (frequency[i] < minFrequency) {
+                minFrequency = frequency[i];
+                leastFrequent = i;
+            }
+            else if (frequency[i] == minFrequency && i < leastFrequent) {
+                leastFrequent = i;
+            }
+        }
+    }
+
+    // Копируем входной массив в выходной для сортировки
+    for (int i = 0; i < n; i++) {
+        outputArray[i] = inputArray[i];
+    }
+
+    // Сортируем выходной массив (пузырьковая сортировка)
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (outputArray[j] > outputArray[j + 1]) {
+                int temp = outputArray[j];
+                outputArray[j] = outputArray[j + 1];
+                outputArray[j + 1] = temp;
+            }
+        }
+    }
+
+    return leastFrequent;
+}
+
+void printArray(int arr[], int size) {
+    printf("[");
+    for (int i = 0; i < size; i++) {
+        printf("%d", arr[i]);
+        if (i < size - 1) printf(" ");
+    }
+    printf("]");
+}
+
+int main() {
+    // Инициализация генератора случайных чисел
+    srand(time(0));
+
+    // Объявление массивов
+    int inputArray[n] = { 0 }; // инициализация нулями
+    int outputArray[n] = { 0 };
+
+    // Обработка массива
+    int leastFrequent = processArray(inputArray, outputArray);
+
+    // Вывод входного массива
+    printf("Вход:\n");
+    printArray(inputArray, n);
+
+    // Вывод выходного массива
+    printf("\nВыход:\n");
+    printArray(outputArray, n);
+
+    // Вывод наименее частого элемента
+    printf(" Least_frequent_element = %d\n", leastFrequent);
+
+    return 0;
+}
