@@ -1,0 +1,106 @@
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+
+using namespace std;
+
+// Прототипы функций
+double** initializeArray2D(size_t rows, size_t cols);
+void printArray2D(double** arr, size_t rows, size_t cols);
+void printArray1D(double* arr, size_t n);
+double* convert2DTo1D(double** arr2D, size_t rows, size_t cols);
+void freeArray2D(double** arr, size_t rows);
+void freeArray1D(double* arr);
+
+int main() {
+    setlocale(LC_ALL, "Russian");     
+    const size_t ROWS = 5;
+    const size_t COLS = 3;
+    const size_t LEN = ROWS * COLS;
+
+    // Создаем и инициализируем двумерный массив
+    double** arr2D = initializeArray2D(ROWS, COLS);
+
+    // Выводим двумерный массив
+    cout << "Двумерный массив 5x3:" << endl;
+    printArray2D(arr2D, ROWS, COLS);
+    cout << endl;
+
+    // Преобразуем 2D → 1D по столбцам сверху вниз
+    double* arr1D = convert2DTo1D(arr2D, ROWS, COLS);
+
+    // Выводим одномерный массив
+    cout << "Одномерный массив (по столбцам сверху вниз):" << endl;
+    printArray1D(arr1D, LEN);
+    cout << endl;
+
+    // Освобождаем память
+    freeArray2D(arr2D, ROWS);
+    freeArray1D(arr1D);
+
+    return 0;
+}
+
+// Инициализация двумерного массива по формуле
+double** initializeArray2D(size_t rows, size_t cols) {
+    double** arr = new double* [rows];
+    for (size_t i = 0; i < rows; ++i) {
+        *(arr + i) = new double[cols];
+        for (size_t j = 0; j < cols; ++j) {
+            *(*(arr + i) + j) = sin(i - j) + cos(i + j);
+        }
+    }
+    return arr;
+}
+
+// Вывод двумерного массива
+void printArray2D(double** arr, size_t rows, size_t cols) {
+    for (size_t i = 0; i < rows; ++i) {
+        for (size_t j = 0; j < cols; ++j) {
+            cout << setw(10) << fixed << setprecision(4) << *(*(arr + i) + j);
+        }
+        cout << endl;
+    }
+}
+
+// Вывод одномерного массива
+void printArray1D(double* arr, size_t n) {
+    cout << "[";
+    for (size_t i = 0; i < n; ++i) {
+        cout << setw(10) << fixed << setprecision(4) << *(arr + i);
+        if (i < n - 1) {
+            cout << " ";
+        }
+    }
+    cout << "]";
+}
+
+// Преобразование 2D → 1D по столбцам сверху вниз
+double* convert2DTo1D(double** arr2D, size_t rows, size_t cols) {
+    double* arr1D = new double[rows * cols];
+    size_t index = 0;
+
+    // Обход по столбцам
+    for (size_t j = 0; j < cols; ++j) {
+        // В каждом столбце обход сверху вниз
+        for (size_t i = 0; i < rows; ++i) {
+            *(arr1D + index) = *(*(arr2D + i) + j);
+            index++;
+        }
+    }
+
+    return arr1D;
+}
+
+// Освобождение памяти двумерного массива
+void freeArray2D(double** arr, size_t rows) {
+    for (size_t i = 0; i < rows; ++i) {
+        delete[] * (arr + i);
+    }
+    delete[] arr;
+}
+
+// Освобождение памяти одномерного массива
+void freeArray1D(double* arr) {
+    delete[] arr;
+}
