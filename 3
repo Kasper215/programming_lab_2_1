@@ -1,0 +1,50 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <cstdio>
+#include <cstring>
+#include <clocale>  // для setlocale
+
+// Собственная реализация strcat
+char* my_strcat(char* dest, const char* src) {
+    // Находим конец строки dest
+    char* ptr = dest;
+    while (*ptr != '\0') {
+        ptr++;
+    }
+
+    // Копируем src в конец dest
+    while (*src != '\0') {
+        *ptr = *src;
+        ptr++;
+        src++;
+    }
+
+    // Добавляем завершающий нуль-символ
+    *ptr = '\0';
+
+    return dest;
+}
+
+int main() {
+    // Установка русской локали
+    setlocale(LC_ALL, "Russian");
+
+    // Тестовые данные
+    char str1[50] = "Hello, ";
+    char str2[] = "world!";
+    char str3[50] = "Hello, ";
+    char str4[] = "world!";
+
+    // Использование стандартной функции
+    printf("Стандартная strcat:\n");
+    printf("До: str1 = \"%s\", str2 = \"%s\"\n", str1, str2);
+    strcat(str1, str2);
+    printf("После: str1 = \"%s\"\n\n", str1);
+
+    // Использование собственной функции
+    printf("Собственная my_strcat:\n");
+    printf("До: str3 = \"%s\", str4 = \"%s\"\n", str3, str4);
+    my_strcat(str3, str4);
+    printf("После: str3 = \"%s\"\n", str3);
+
+    return 0;
+}
